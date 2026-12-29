@@ -1,205 +1,236 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BONYABADI Chat</title>
-  <style>
-    * { box-sizing: border-box; font-family: Tahoma, sans-serif; }
-    body {
-      margin: 0;
-      background: #0f172a;
-      color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 12px;
-    }
-    .app {
-      width: 100%;
-      max-width: 520px;
-      background: #1e293b;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #334155;
-      display: flex;
-      flex-direction: column;
-      height: 88vh;
-    }
-    header {
-      background: #0284c7;
-      padding: 14px 16px;
-      font-weight: bold;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .login-box, .chat-box {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      height: 100%;
-    }
-    .chat-box { display: none; }
-    input, button {
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      font-size: 14px;
-    }
-    input { background: #0f172a; color: #fff; }
-    button {
-      background: #0284c7;
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    .messages {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 4px;
-    }
-    .msg {
-      background: #0f172a;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid #334155;
-    }
-    .msg .meta {
-      font-size: 11px;
-      color: #94a3b8;
-      margin-bottom: 4px;
-    }
-    .send-row {
-      display: flex;
-      gap: 8px;
-    }
-    .send-row input { flex: 1; }
-    .status { font-size: 12px; color: #fbbf24; min-height: 18px; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BONYABADI Chat</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+    }
+    .app {
+      width: 100%;
+      max-width: 520px;
+      background: #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      height: 88vh;
+    }
+    header {
+      background: #0284c7;
+      padding: 14px 16px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .login-box, .chat-box {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+    }
+    .chat-box { display: none; }
+    input, button {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      font-size: 14px;
+    }
+    input { background: #0f172a; color: #fff; }
+    button {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 4px;
+    }
+    .msg {
+      background: #0f172a;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+    .msg .meta {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .send-row {
+      display: flex;
+      gap: 8px;
+    }
+    .send-row input { flex: 1; }
+    .status { font-size: 12px; color: #fbbf24; min-height: 18px; }
+  </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <span>BONYABADI — Bonyabadia</span>
-      <span id="roomBadge" style="font-size:12px;">آماده</span>
-    </header>
+  <div class="app">
+    <header>
+      <span>BONYABADI — bonyabadi</span>
+      <span id="roomBadge" style="font-size:12px;">آماده</span>
+    </header>
 
-    <div class="login-box" id="loginBox">
-      <h3>ورود به چت‌روم</h3>
-      <input id="usernameInput" placeholder="نام کاربری (مثلاً Bonyabad)" value="Bonyabad" />
-      <input id="passInput" type="password" placeholder="رمز ورود" />
-      <button id="enterBtn">ورود</button>
-      <div class="status" id="loginStatus"></div>
-    </div>
+    <div class="login-box" id="loginBox">
+      <h3>ورود به چت‌روم</h3>
+      <input id="usernameInput" placeholder="نام کاربری (Appbonyabad)" value="Appbonyabad" />
+      <input id="passInput" type="password" placeholder="رمز ورود" />
+      <button id="enterBtn">ورود</button>
+      <div class="status" id="loginStatus"></div>
+    </div>
 
-    <div class="chat-box" id="chatBox">
-      <div class="messages" id="messages"></div>
-      <div class="status" id="chatStatus"></div>
-      <div class="send-row">
-        <input id="msgInput" placeholder="پیام خود را بنویسید..." />
-        <button id="sendBtn">ارسال</button>
-      </div>
-    </div>
-  </div>
+    <div class="chat-box" id="chatBox">
+      <div class="messages" id="messages"></div>
+      <div class="status" id="chatStatus"></div>
+      <div class="send-row">
+        <input id="msgInput" placeholder="پیام خود را بنویسید..." />
+        <button id="sendBtn">ارسال</button>
+      </div>
+    </div>
+  </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAYOan4Khfb4piXZ6UyRdPVkTopFaauax0",
-      authDomain: "bonyabadi-d8403.firebaseapp.com",
-      projectId: "bonyabadi-d8403",
-      storageBucket: "bonyabadi-d8403.firebasestorage.app",
-      messagingSenderId: "36281085712",
-      appId: "1:36281085712:web:0d3e25a3b612f52d697f95",
-      measurementId: "G-S9TVKVK6R1"
-    };
+    const firebaseConfig = {
+      apiKey: "AIzaSyAYOan4Khfb4piXZ6UyRdPVkTopFaauax0",
+      authDomain: "bonyabadi-d8403.firebaseapp.com",
+      projectId: "bonyabadi-d8403",
+      storageBucket: "bonyabadi-d8403.firebasestorage.app",
+      messagingSenderId: "36281085712",
+      appId: "1:36281085712:web:0d3e25a3b612f52d697f95",
+      measurementId: "G-S9TVKVK6R1"
+    };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const messagesRef = collection(db, "rooms", "Bonyabadia", "messages");
+    const FIXED_PASSWORD = "1387m1387m";
+    const USER_MAP = {
+      appbonyabad: "appbonyabad@bonyabadi.local"
+    };
 
-    const loginBox = document.getElementById("loginBox");
-    const chatBox = document.getElementById("chatBox");
-    const usernameInput = document.getElementById("usernameInput");
-    const passInput = document.getElementById("passInput");
-const loginStatus = document.getElementById("loginStatus");
-    const chatStatus = document.getElementById("chatStatus");
-    const messagesEl = document.getElementById("messages");
-    const msgInput = document.getElementById("msgInput");
-    const roomBadge = document.getElementById("roomBadge");
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const messagesRef = collection(db, "rooms", "bonyabadi", "messages");
 
-    let currentUser = "";
+    const loginBox = document.getElementById("loginBox");
+    const chatBox = document.getElementById("chatBox");
+    const usernameInput = document.getElementById("usernameInput");
+    const passInput = document.getElementById("passInput");
+    const enterBtn = document.getElementById("enterBtn");
+    const loginStatus = document.getElementById("loginStatus");
+    const chatStatus = document.getElementById("chatStatus");
+    const messagesEl = document.getElementById("messages");
+    const msgInput = document.getElementById("msgInput");
+    const roomBadge = document.getElementById("roomBadge");
 
-    document.getElementById("enterBtn").addEventListener("click", () => {
-      const user = usernameInput.value.trim();
-      const pass = passInput.value.trim();
-      if (!user || !pass) {
-        loginStatus.textContent = "نام کاربری و رمز را وارد کنید.";
-        return;
-      }
-      currentUser = user;
-      roomBadge.textContent = user;
-      loginBox.style.display = "none";
-      chatBox.style.display = "flex";
-      startListening();
-    });
+    let currentUser = "";
+    let unsubscribe = null;
 
-    function startListening() {
-      const q = query(messagesRef, orderBy("createdAt", "asc"));
-      onSnapshot(q, (snapshot) => {
-        messagesEl.innerHTML = "";
-        snapshot.forEach((doc) => {
-          const data = doc.data();
-          const div = document.createElement("div");
-          div.className = "msg";
-          div.innerHTML = <div class="meta">${escapeHtml(data.sender || "کاربر")}</div><div>${escapeHtml(data.text || "")}</div>;
-          messagesEl.appendChild(div);
-        });
-        messagesEl.scrollTop = messagesEl.scrollHeight;
-        chatStatus.textContent = "";
-      }, (err) => {
-        chatStatus.textContent = "خطا در دریافت پیام‌ها: " + err.message;
-      });
-    }
+    enterBtn.addEventListener("click", async () => {
+      loginStatus.textContent = "";
+      const rawUser = usernameInput.value.trim();
+      const key = rawUser.toLowerCase();
+      const pass = passInput.value;
 
-    async function sendMessage() {
-      const text = msgInput.value.trim();
-      if (!text || !currentUser) return;
-      msgInput.value = "";
-      try {
-        await addDoc(messagesRef, {
-          sender: currentUser,
-          text,
-          createdAt: serverTimestamp()
-        });
-      } catch (err) {
-        chatStatus.textContent = "خطا در ارسال پیام: " + err.message;
-      }
-    }
+      if (!rawUser || !pass) {
+        loginStatus.textContent = "نام کاربری و رمز را وارد کنید.";
+        return;
+      }
 
-    document.getElementById("sendBtn").addEventListener("click", sendMessage);
-    msgInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") sendMessage();
-    });
+      const email = USER_MAP[key];
+      if (!email || pass !== FIXED_PASSWORD) {
+        loginStatus.textContent = "نام کاربری یا رمز عبور اشتباه است.";
+        return;
+      }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-  </script>
+      enterBtn.disabled = true;
+      loginStatus.textContent = "در حال ورود...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        currentUser = rawUser;
+        roomBadge.textContent = rawUser;
+        loginBox.style.display = "none";
+        chatBox.style.display = "flex";
+        startListening();
+      } catch (err) {
+        loginStatus.textContent = "خطا در ورود: " + err.message;
+      } finally {
+        enterBtn.disabled = false;
+      }
+    });
+
+    function startListening() {
+      if (unsubscribe) unsubscribe();
+      const q = query(messagesRef, orderBy("createdAt", "asc"));
+      unsubscribe = onSnapshot(q, (snapshot) => {
+        messagesEl.innerHTML = "";
+        snapshot.forEach((doc) => {
+          const data = doc.data();
+          const div = document.createElement("div");
+          div.className = "msg";
+          div.innerHTML = `<div class="meta">${escapeHtml(data.sender || "کاربر")}</div><div>${escapeHtml(data.text || "")}</div>`;
+          messagesEl.appendChild(div);
+        });
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        chatStatus.textContent = "";
+      }, (err) => {
+        chatStatus.textContent = "خطا در دریافت پیام‌ها: " + err.message;
+      });
+    }
+
+    async function sendMessage() {
+      const text = msgInput.value.trim();
+      if (!text || !currentUser) return;
+      msgInput.value = "";
+      try {
+        await addDoc(messagesRef, {
+          sender: currentUser,
+          text,
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        chatStatus.textContent = "خطا در ارسال پیام: " + err.message;
+      }
+    }
+
+    document.getElementById("sendBtn").addEventListener("click", sendMessage);
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+  </script>
 </body>
 </html>
